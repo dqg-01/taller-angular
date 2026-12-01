@@ -1,0 +1,31 @@
+
+<main>
+  <h1>🌱 Mi primera app Angular</h1>
+
+  <p>{{ titulo }}</p>
+
+  <input type="text" [(ngModel)]="titulo">
+
+  <button (click)="cambiarTitulo()">Cambiar título</button>
+
+  <app-saludo
+    [contador]="contador()"
+    (incrementar)="contadorActualizado($event)"
+    [style.--color-fondo]="colorFondo">
+  </app-saludo>
+
+  <button (click)="reset()">Reiniciar</button>
+
+  <button (click)="colorFondo = '#e3f2fd'">Azul</button>
+
+<button (click)="colorFondo = '#e8f5e9'">Verde</button>
+
+<button (click)="colorFondo = '#ffedd5'">Naranja</button>
+
+  @if (contador() >= 3) {
+    <p>🎉 ¡Has hecho clic 3 veces o más!</p>
+  }
+
+  <app-lista [elementos]="frutas"></app-lista>
+
+</main>
